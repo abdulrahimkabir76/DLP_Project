@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -13,7 +14,9 @@ st.write('Upload the CSV of a transcribed podcast episode. It needs the columns 
 # load the models only once (streamlit keeps them in the cache)
 @st.cache_resource
 def load_models():
-    ckpt = torch.load('emotion_model.pt', map_location='cpu')
+    # the model file is in the same folder as app.py
+    model_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'emotion_model.pt')
+    ckpt = torch.load(model_path, map_location='cpu')
     tokenizer = AutoTokenizer.from_pretrained(ckpt['encoder_name'])
     encoder = AutoModel.from_pretrained(ckpt['encoder_name'])
     encoder.eval()
